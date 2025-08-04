@@ -1,0 +1,194 @@
+#########################
+1. HTML
+2. Servlets(Core Java)
+3. JDBC(Core Java)
+
+Using Above we will learn how to perform CRUD Operations
+
+Requirement
+-> Core java
+-> Eclipse for java ee
+-------------------------------------------------------------
+Step 1: Install Tomcat
+-> Tomcat is a application server
+-> Application server is responsible to run Servlet, JSP etc
+
+a. Go to Official Website of Tomcat: https://tomcat.apache.org/download-90.cgi
+b. Click on tomcat 10 link
+c. Under Binary Distribution>>Download Zip file: https://dlcdn.apache.org/tomcat/tomcat-10/v10.1.40/bin/apache-tomcat-10.1.40.zip
+d. Copy the download the ZIP file and paste that into newly created folder tomcat-10 (G: or D:)
+e. Open eclipse and go to server tab>>Click on the link no servers are available>>Go to Apache >> Click on tomcat 10.1>.Click on next button>>Browse and select tomcat path till you see bin(Exclude bin folder)
+Example: G:\tomcat - 10\apache-tomcat-10.1.40
+f. Under JRE Select 21
+g. Click on finish
+
+Steps to Delete Tomcat
+#######################
+Step 1: Stop tomcat from server tab
+Step 2: Right click on tomcat entry in server tab and select delete option
+Step 3: After Deleting again click on No Servers are available link present inside server tab
+Step 4: Go to server tab>>Click on the link no servers are available>>Go to Apache >> Click on tomcat 10.1
+Step 5: Click on Configure run time environments
+Step 6: Select tomcat entry and click on remove button
+Step 7: Click on apply and close
+Step 8: Click on cancel button
+
+##############################
+Create First HTML page
+##############################
+Step 1 : Create Dynamic web project
+Go to File>>New >> Other>> type dynamic web project>>Click on next button
+Step 2: Give your project a name: web_app_1
+Step 3: Select dynamic web module version(5 or 6 or 4) depending on your laptop OS + Hardware
+Step 4: Click on finish
+Step 5: go to web_app_1>>src>>webapp or webcontent>>create index.html page>>Click on finish
+
+-------------------
+What are servlets?
+--------------------
+-> These are java class that extends HttpServlet
+-> Servlets can read data from fronent technologies like html, jsp etc
+-> Servlet can write data back to html, jsp etc
+
+
+#########################
+JSP - Java Server Pages
+#########################
+-> JSP helps us to add partial java code inside html
+-> This will make development easy
+
+JSP Tags
+--------------
+a. scriptlet tag
+-> <%    %> tag is used to add java code insie html
+
+--------------------------------------------------------------------------------------
+-> Scriptlet tag has built in implicit object like out, request, response, session
+
+---------------------
+registration_page.jsp
+-------------------------------------------------------------------------------------------
+-> We cannot use access specifier inside scriptlet tag
+
+-----------------------------------------------------------------------------------------
+-> Inside scriptlet tag we cannot create static / non static variables
+-> We cannot create methods inside script let tag
+-> Only loca variable can be created inside scriptlet
+
+------------------------------------------------------------------------------------
+Note: We cannot write html code inside scriptlet tag
+
+--------------------------------------------------------------------------------------------
+
+2. Declaration tag
+----------------------------
+-> To create declaration tag we use <%!  %>
+-> To create static/non static vartiable we use declaration tag
+-> To create methods we use declaration tag
+-> We donot have implicit objects inside declaration (out, request, response, session etc)
+-> We cannot wite html code inside declaration tag
+
+----------------
+c. Expression tag
+-----------------
+-> <%= %>
+-> Evaluates an expression and prints the final output to a webpage
+-> Here we can write only one statement
+-> Do not terminate the statement with semicolon(;)
+
+---------------------
+d. Directive tag
+--------------------------
+Syntax: <%@  %>
+
+----------------------
+a. Page directive tag
+----------------------
+-> It is used to perform imports
+-------------------------------
+	
+---------------------------
+b. include directive tag
+-----------------------------
+-> Imports content of one file into another
+
+
+
+##################################
+Inter servlet Commuication
+##################################
+
+-> Calling one servlet from another servlet is called as interservlet communication
+-> Using interservlet communication we can also call from a servlet a jsp page
+-> project flow to be built based on business scenario we use ISC
+
+##############################################
+MVC Architecture
+##############################################
+-> MVC Stands for Model, View , Controller
+-> It is a 3 layered architecture used to build application
+-> Using this architecture we divided application into following layers
+a. View - All front end code of your application we will keep that in view
+Example: html, jsp etc
+b. Model - All database operations / business logic we develop in this layer
+c. Controller - It act as mediator between view and model layer. That is it takes data from the view and gives that model and vice versa
+
+Practical Example  - To add two numbers using MVC Architecture
+a. view - add.jsp
+b. Controller - servlets - AddController.java
+c. Model (Service layer) - Java classes with logical implementation - AddService
+
+ 	
+#############################
+Servlet Life Cycle
+#############################
+-> When we start tomcat, servlet is loaded into tomcat container.
+-> The first method of servlet will execute is init() method. This method will execute only once
+-> Service method(doGet, doPost) these can execute any number of times
+-> When destroy method of the servlet executes, that means servlet life cycle has come to an end
+
+#######################################
+Difference between doGet and doPost method
+#######################################
+
+1. Post method
+--------------
+-> Use post method to submit data to backend
+-> Post will not expose data submited in the url
+-> When we refresh page we get alert box to avoid duplicate transaction
+
+2. Get Method
+--------------
+-> Use to read data from backend
+-> Data is exposed in url when we submit that data to backend
+-> When we refresh page we will not get alert box to avoid duplicate transaction
+
+
+#######################################################
+Difference between application server versus web server
+#######################################################
+
+1. Application server
+----------------------
+-> Used to build dynamic application using technology like JSP, Servlets, Hibernate, Spring boot etc
+-> Examples of Application Server - Tomcat, JBoss, Glassfish
+
+2. Web Server
+---------------
+-> Used to build static application
+-> Example: Httpd, NGINX
+
+###############################
+JSP Life Cycle
+#############################
+
+-> Java code that we write inside JSP will be translated to "servlet" using JSP Translator
+-> The first method of servlet will execute is init() method. This method will execute only once
+-> Service method(doGet, doPost) these can execute any number of times
+-> When destroy method of the servlet executes, that means servlet life cycle has come to an end
+
+
+
+
+
+
